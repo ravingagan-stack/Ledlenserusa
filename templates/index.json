@@ -104,11 +104,11 @@
       "type": "Best-sellers",
       "name": "Best sellers",
       "settings": {
-        "heading": "Black Friday Sale",
+        "heading": "Cyber Monday Deals",
         "subheading": "Save up to 50% OFF select Ledlenser flashlights, headlamps, and more.",
-        "link_label": "Shop Black Friday Sale →",
+        "link_label": "Shop Cyber Monday Deals →",
         "link_url": "",
-        "collection": "black-friday-sale",
+        "collection": "cyber-monday-deals",
         "product_list": [
           "p7r-flashlight",
           "mh11",

@@ -82,7 +82,7 @@
       "type": "home-banner",
       "name": "Home banner",
       "settings": {
-        "image_desktop": "shopify://shop_images/Desktop_hero_banner_1440x520_2x_4a43d549-4721-4ff2-b9ac-b55ce062d135.png",
+        "image_desktop": "shopify://shop_images/Your_paragraph_text.jpg",
         "image_mobile": "shopify://shop_images/Mobile_banner_390x680_1x_1.png",
         "full_width": true,
         "load_first": false,

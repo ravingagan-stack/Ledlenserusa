@@ -11,7 +11,18 @@
     <!-- Swiper JavaScript: load once for the entire theme -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   </head>
-
+<script>
+/* >> Heatmap.com :: Snippet << */
+(function (h,e,a,t,m,ap) {
+ (h._heatmap_paq = []).push([ 'setTrackerUrl', (h.heatUrl = e) + a]);
+ h.hErrorLogs=h.hErrorLogs || []; ap=t.createElement('script'); 
+ ap.src=h.heatUrl+'preprocessor.min.js?sid='+m; 
+ ap.defer=true; t.head.appendChild(ap);
+ ['error', 'unhandledrejection'].forEach(function (ty) {
+     h.addEventListener(ty, function (et) { h.hErrorLogs.push({ type: ty, event: et }); });
+ });
+})(window,'https://dashboard.heatmap.com/','heatmap.php',document,5558);
+</script>
 
   {%- liquid
     assign selected_color_scheme = settings.color_scheme | strip

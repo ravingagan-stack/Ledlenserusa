@@ -73,6 +73,7 @@
         "discount-code-0",
         "checkout-buttons-0"
       ],
+      "disabled": true,
       "settings": {
         "cart_button_color": "btn--primary",
         "cart_button_style": "btn--solid-border",
@@ -107,6 +108,7 @@
       "block_order": [
         "popup-0"
       ],
+      "disabled": true,
       "settings": {}
     }
   },

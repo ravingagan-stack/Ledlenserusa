@@ -110,12 +110,15 @@
         "link_url": "",
         "collection": "cyber-week-deals",
         "product_list": [
+          "p7r-flashlight-and-h8r-headlamp-25th-anniversary-edition",
+          "ledlenser-h8r-25-yrs-edition-headlamp-gift-box",
           "p7r-flashlight",
           "mh11",
           "mh8",
-          "p5r-pro"
+          "p5r-pro",
+          "h8r"
         ],
-        "products_limit": 12,
+        "products_limit": 4,
         "badge_metafield": "custom.badge",
         "sale_badge": "Sale",
         "default_badge": "",

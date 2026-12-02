@@ -115,10 +115,11 @@
           "p7r-flashlight",
           "mh11",
           "mh8",
-          "p5r-pro",
-          "h8r"
+          "mh4-rechargeable",
+          "ml4-warm",
+          "p3r"
         ],
-        "products_limit": 4,
+        "products_limit": 8,
         "badge_metafield": "custom.badge",
         "sale_badge": "Sale",
         "default_badge": "",

@@ -80,7 +80,6 @@
     },
     "announcementbar_y8exFE": {
       "type": "announcementbar",
-      "disabled": true,
       "name": "Custom Announcement Bar",
       "settings": {
         "first_highlight": "🎁 FREE GIFT",

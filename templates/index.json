@@ -82,8 +82,8 @@
       "type": "home-banner",
       "name": "Home banner",
       "settings": {
-        "image_desktop": "shopify://shop_images/Your_paragraph_text_586a8ec7-0128-4ac6-be65-33349686cf2b.jpg",
-        "image_mobile": "shopify://shop_images/CYBER_week_1.jpg",
+        "image_desktop": "shopify://shop_images/Your_paragraph_text_1_copy.jpg",
+        "image_mobile": "shopify://shop_images/CYBER_week_2.jpg",
         "full_width": true,
         "load_first": false,
         "overlay_opacity": 0,

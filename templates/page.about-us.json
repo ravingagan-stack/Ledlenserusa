@@ -173,7 +173,7 @@
         "button-goal": {
           "type": "button",
           "settings": {
-            "button_text": "Our 7-Year Warranty",
+            "button_text": "Our 10-Year Warranty",
             "button_link": "shopify://pages/service-warranty",
             "button_color": "btn--white",
             "button_style": "btn--solid",

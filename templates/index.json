@@ -498,9 +498,9 @@
           "settings": {
             "label": "Warranty",
             "source": "manual",
-            "value_1": "7 years with registration",
-            "value_2": "7 years with registration",
-            "value_3": "7 years with registration"
+            "value_1": "10 years with registration",
+            "value_2": "10 years with registration",
+            "value_3": "10 years with registration"
           }
         }
       },

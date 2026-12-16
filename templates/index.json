@@ -240,28 +240,6 @@
         "pick_label": "Top pick:"
       }
     },
-    "home_banner_EBtmGT": {
-      "type": "home-banner",
-      "name": "Home banner",
-      "settings": {
-        "image_desktop": "shopify://shop_images/Your_paragraph_text_1_copy.jpg",
-        "image_mobile": "shopify://shop_images/CYBER_week_2.jpg",
-        "full_width": true,
-        "load_first": false,
-        "overlay_opacity": 0,
-        "heading": "",
-        "text": "",
-        "button_label": "",
-        "link": "https://www.ledlenserusa.com/collections/black-friday-sale",
-        "position": "middle-left",
-        "alignment": "left",
-        "color_text": "#ffffff",
-        "color_button_bg": "#e30613",
-        "color_button_text": "#ffffff",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "best_sellers_iHcG7x": {
       "type": "Best-sellers",
       "name": "Best sellers",
@@ -311,6 +289,28 @@
         "color_spec_bg": "#f2f2f2",
         "padding_top": 56,
         "padding_bottom": 56
+      }
+    },
+    "home_banner_EBtmGT": {
+      "type": "home-banner",
+      "name": "Home banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/Your_paragraph_text_1_copy.jpg",
+        "image_mobile": "shopify://shop_images/CYBER_week_2.jpg",
+        "full_width": true,
+        "load_first": false,
+        "overlay_opacity": 0,
+        "heading": "",
+        "text": "",
+        "button_label": "",
+        "link": "https://www.ledlenserusa.com/collections/black-friday-sale",
+        "position": "middle-left",
+        "alignment": "left",
+        "color_text": "#ffffff",
+        "color_button_bg": "#e30613",
+        "color_button_text": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "ledlenser_hero_88XQab": {
@@ -897,10 +897,10 @@
     "as_seen_in_UFP4mJ",
     "new_launches_kxiQVV",
     "shipping_progress_hNFBeY",
+    "ledlenser_hero_88XQab",
     "shop_by_need_DpteeY",
     "home_banner_EBtmGT",
     "best_sellers_iHcG7x",
-    "ledlenser_hero_88XQab",
     "why_ledlenser_FPwQ3X",
     "compare_tiers_Km464V",
     "reviews_aamXhd",

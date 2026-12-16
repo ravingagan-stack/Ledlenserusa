@@ -69,106 +69,6 @@
         "padding_bottom": 20
       }
     },
-    "shipping_progress_hNFBeY": {
-      "type": "shipping-progress",
-      "disabled": true,
-      "name": "Shipping Progress Bar",
-      "settings": {
-        "ship_msg": "Free US shipping on orders over $35.",
-        "shipping_text": "Ships in 1–2 business days"
-      }
-    },
-    "home_banner_EBtmGT": {
-      "type": "home-banner",
-      "name": "Home banner",
-      "settings": {
-        "image_desktop": "shopify://shop_images/Your_paragraph_text_1_copy.jpg",
-        "image_mobile": "shopify://shop_images/CYBER_week_2.jpg",
-        "full_width": true,
-        "load_first": false,
-        "overlay_opacity": 0,
-        "heading": "",
-        "text": "",
-        "button_label": "",
-        "link": "https://www.ledlenserusa.com/collections/black-friday-sale",
-        "position": "middle-left",
-        "alignment": "left",
-        "color_text": "#ffffff",
-        "color_button_bg": "#e30613",
-        "color_button_text": "#ffffff",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "best_sellers_iHcG7x": {
-      "type": "Best-sellers",
-      "name": "Best sellers",
-      "settings": {
-        "heading": "Holiday Savings",
-        "subheading": "Save up to 50% OFF select Ledlenser flashlights, headlamps, and more.",
-        "link_label": "Shop Holiday Deals →",
-        "link_url": "",
-        "collection": "holiday-deals",
-        "product_list": [
-          "mh11",
-          "p7r-flashlight-and-h8r-headlamp-25th-anniversary-edition",
-          "ledlenser-h8r-25-yrs-edition-headlamp-gift-box",
-          "p7r-flashlight",
-          "hf6r-core",
-          "af4r-work",
-          "p5r-flashlight",
-          "w7r-work"
-        ],
-        "products_limit": 8,
-        "badge_metafield": "custom.badge",
-        "sale_badge": "Sale",
-        "default_badge": "",
-        "show_rating": true,
-        "reviews_label": "reviews",
-        "use_metafield": "custom.use_case",
-        "spec_1_label": "Output",
-        "spec_1_metafield": "custom.max_lumens",
-        "spec_2_label": "Distance",
-        "spec_2_metafield": "custom.beam_range",
-        "spec_3_label": "Runtime",
-        "spec_3_metafield": "custom.runtime_range",
-        "chip_metafield": "custom.chip",
-        "button_label": "Quick add",
-        "sold_out_label": "Sold out",
-        "details_label": "View details",
-        "color_button_bg": "#e30613",
-        "color_button_text": "#ffffff",
-        "color_badge_bg": "#0a0a0a",
-        "color_badge_text": "#ffffff",
-        "color_chip": "#0a0a0a",
-        "color_muted": "#4a4a4a",
-        "color_placeholder_text": "#6a6a6a",
-        "color_border": "#dadada",
-        "color_card_bg": "#ffffff",
-        "color_media_bg": "#ffffff",
-        "color_spec_bg": "#f2f2f2",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
-    },
-    "as_seen_in_UFP4mJ": {
-      "type": "As-seen-in",
-      "name": "Press Mentions",
-      "settings": {
-        "publication_1": "T3",
-        "text_1": "HF7R Signature Headlamp 2026 Edition",
-        "link_1": "https://www.t3.com/active/outdoor-tech/ledlenser-hf7r-signature-rgb-rechargeable-head-torch-review",
-        "publication_2": "farmerS WEEKLY",
-        "text_2": "TAC7R Flashlight",
-        "link_2": "https://www.fwi.co.uk/machinery/farm-maintenance/tools/ledlenser-launches-dual-lens-tactical-torch-with-a-370m-beam?utm_source=chatgpt.com",
-        "publication_3": "Wired",
-        "text_3": "MH10 Headlamp",
-        "link_3": "https://www.wired.com/gallery/best-gifts-under-100/",
-        "publication_4": "Men’s Journal",
-        "text_4": "HF8R Core RGB Headlamp",
-        "link_4": "https://www.mensjournal.com/gear/best-headlamps"
-      }
-    },
     "ledlenser_h21_r_hero_4yRMYh": {
       "type": "Ledlenser-H21R-Hero",
       "name": "Ledlenser H21R Hero",
@@ -201,6 +101,57 @@
         "proof_3_text": "from the US",
         "proof_4_bold": "US-based experts",
         "proof_4_text": "call or chat"
+      }
+    },
+    "as_seen_in_UFP4mJ": {
+      "type": "As-seen-in",
+      "name": "Press Mentions",
+      "settings": {
+        "publication_1": "T3",
+        "text_1": "HF7R Signature Headlamp 2026 Edition",
+        "link_1": "https://www.t3.com/active/outdoor-tech/ledlenser-hf7r-signature-rgb-rechargeable-head-torch-review",
+        "publication_2": "farmerS WEEKLY",
+        "text_2": "TAC7R Flashlight",
+        "link_2": "https://www.fwi.co.uk/machinery/farm-maintenance/tools/ledlenser-launches-dual-lens-tactical-torch-with-a-370m-beam?utm_source=chatgpt.com",
+        "publication_3": "Wired",
+        "text_3": "MH10 Headlamp",
+        "link_3": "https://www.wired.com/gallery/best-gifts-under-100/",
+        "publication_4": "Men’s Journal",
+        "text_4": "HF8R Core RGB Headlamp",
+        "link_4": "https://www.mensjournal.com/gear/best-headlamps"
+      }
+    },
+    "new_launches_kxiQVV": {
+      "type": "new-launches",
+      "name": "New Launched",
+      "settings": {
+        "collection": "h-and-hf-series",
+        "products_to_show": 4,
+        "preorder_text": "",
+        "new_text": "",
+        "default_status": "",
+        "heading": "Just launched: new H & HF Series",
+        "view_all_text": "Shop H & HF-Series",
+        "view_all_link": "shopify://collections/h-and-hf-series",
+        "bg_color": "#ffffff",
+        "card_bg": "#ffffff",
+        "img_bg": "#ffffff",
+        "border_color": "#dadada",
+        "text_color": "#0a0a0a",
+        "muted_color": "#4a4a4a",
+        "accent_color": "#e30613",
+        "accent_dark": "#b8000f",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "shipping_progress_hNFBeY": {
+      "type": "shipping-progress",
+      "disabled": true,
+      "name": "Shipping Progress Bar",
+      "settings": {
+        "ship_msg": "Free US shipping on orders over $35.",
+        "shipping_text": "Ships in 1–2 business days"
       }
     },
     "shop_by_need_DpteeY": {
@@ -289,28 +240,77 @@
         "pick_label": "Top pick:"
       }
     },
-    "new_launches_kxiQVV": {
-      "type": "new-launches",
-      "name": "New Launched",
+    "home_banner_EBtmGT": {
+      "type": "home-banner",
+      "name": "Home banner",
       "settings": {
-        "collection": "h-and-hf-series",
-        "products_to_show": 4,
-        "preorder_text": "",
-        "new_text": "",
-        "default_status": "",
-        "heading": "Just launched: new H & HF Series",
-        "view_all_text": "Shop H & HF-Series",
-        "view_all_link": "shopify://collections/h-and-hf-series",
-        "bg_color": "#ffffff",
-        "card_bg": "#ffffff",
-        "img_bg": "#ffffff",
-        "border_color": "#dadada",
-        "text_color": "#0a0a0a",
-        "muted_color": "#4a4a4a",
-        "accent_color": "#e30613",
-        "accent_dark": "#b8000f",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "image_desktop": "shopify://shop_images/Your_paragraph_text_1_copy.jpg",
+        "image_mobile": "shopify://shop_images/CYBER_week_2.jpg",
+        "full_width": true,
+        "load_first": false,
+        "overlay_opacity": 0,
+        "heading": "",
+        "text": "",
+        "button_label": "",
+        "link": "https://www.ledlenserusa.com/collections/black-friday-sale",
+        "position": "middle-left",
+        "alignment": "left",
+        "color_text": "#ffffff",
+        "color_button_bg": "#e30613",
+        "color_button_text": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "best_sellers_iHcG7x": {
+      "type": "Best-sellers",
+      "name": "Best sellers",
+      "settings": {
+        "heading": "Holiday Savings",
+        "subheading": "Save up to 50% OFF select Ledlenser flashlights, headlamps, and more.",
+        "link_label": "Shop Holiday Deals →",
+        "link_url": "",
+        "collection": "holiday-deals",
+        "product_list": [
+          "mh11",
+          "p7r-flashlight-and-h8r-headlamp-25th-anniversary-edition",
+          "ledlenser-h8r-25-yrs-edition-headlamp-gift-box",
+          "p7r-flashlight",
+          "hf6r-core",
+          "af4r-work",
+          "p5r-flashlight",
+          "w7r-work"
+        ],
+        "products_limit": 4,
+        "badge_metafield": "custom.badge",
+        "sale_badge": "Sale",
+        "default_badge": "",
+        "show_rating": true,
+        "reviews_label": "reviews",
+        "use_metafield": "custom.use_case",
+        "spec_1_label": "Output",
+        "spec_1_metafield": "custom.max_lumens",
+        "spec_2_label": "Distance",
+        "spec_2_metafield": "custom.beam_range",
+        "spec_3_label": "Runtime",
+        "spec_3_metafield": "custom.runtime_range",
+        "chip_metafield": "custom.chip",
+        "button_label": "Quick add",
+        "sold_out_label": "Sold out",
+        "details_label": "View details",
+        "color_button_bg": "#e30613",
+        "color_button_text": "#ffffff",
+        "color_badge_bg": "#0a0a0a",
+        "color_badge_text": "#ffffff",
+        "color_chip": "#0a0a0a",
+        "color_muted": "#4a4a4a",
+        "color_placeholder_text": "#6a6a6a",
+        "color_border": "#dadada",
+        "color_card_bg": "#ffffff",
+        "color_media_bg": "#ffffff",
+        "color_spec_bg": "#f2f2f2",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "ledlenser_hero_88XQab": {
@@ -893,13 +893,13 @@
   },
   "order": [
     "section_icons_row_XkUjJw",
+    "ledlenser_h21_r_hero_4yRMYh",
+    "as_seen_in_UFP4mJ",
+    "new_launches_kxiQVV",
     "shipping_progress_hNFBeY",
+    "shop_by_need_DpteeY",
     "home_banner_EBtmGT",
     "best_sellers_iHcG7x",
-    "as_seen_in_UFP4mJ",
-    "ledlenser_h21_r_hero_4yRMYh",
-    "shop_by_need_DpteeY",
-    "new_launches_kxiQVV",
     "ledlenser_hero_88XQab",
     "why_ledlenser_FPwQ3X",
     "compare_tiers_Km464V",

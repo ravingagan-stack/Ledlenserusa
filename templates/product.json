@@ -105,6 +105,7 @@
             "width": "half",
             "text_alignment": "left",
             "bg_color": "rgba(0,0,0,0)",
+            "hide_on_preorder": false,
             "padding_bottom": 32
           }
         },
@@ -121,6 +122,7 @@
             "width": "half",
             "text_alignment": "left",
             "bg_color": "rgba(0,0,0,0)",
+            "hide_on_preorder": false,
             "padding_bottom": 20
           }
         },
@@ -175,6 +177,7 @@
             "width": "full",
             "text_alignment": "left",
             "bg_color": "rgba(0,0,0,0)",
+            "hide_on_preorder": false,
             "padding_bottom": 0
           }
         },
@@ -192,6 +195,7 @@
             "width": "full",
             "text_alignment": "left",
             "bg_color": "rgba(0,0,0,0)",
+            "hide_on_preorder": false,
             "padding_bottom": 0
           }
         },
@@ -203,12 +207,14 @@
             "icon_image_1": "shopify://shop_images/Component_3_2.png",
             "icon_width_1": 26,
             "icon_text_1": "10-year warranty",
-            "icon_richtext_1": "No questions asked",
+            "icon_richtext_1": "Against manufacturing defects.",
+            "icon_link_1": "shopify://pages/faq",
             "icon_name_2": "recycle",
             "icon_color_2": "",
             "icon_image_2": "shopify://shop_images/Component_3_3.png",
             "icon_width_2": 26,
             "icon_text_2": "[30]-day returns",
+            "icon_link_2": "",
             "icon_richtext_2": "Unused items",
             "icon_name_3": "lock",
             "icon_color_3": "",
@@ -216,11 +222,13 @@
             "icon_width_3": 26,
             "icon_text_3": "Secure checkout",
             "icon_richtext_3": "Shop Pay, Apple Pay,PayPal",
+            "icon_link_3": "",
             "icon_name_4": "use-by",
             "icon_color_4": "",
             "icon_image_4": "shopify://shop_images/Component_3_5.png",
             "icon_width_4": 26,
             "icon_text_4": "US-based experts",
+            "icon_link_4": "",
             "icon_richtext_4": "Phone and live chat",
             "alignment": "left",
             "bg_color": "#ffffff",
@@ -312,6 +320,7 @@
             "width": "full",
             "text_alignment": "left",
             "bg_color": "",
+            "hide_on_preorder": false,
             "padding_bottom": 20
           }
         },

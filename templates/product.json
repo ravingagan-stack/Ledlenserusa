@@ -177,7 +177,7 @@
             "width": "full",
             "text_alignment": "left",
             "bg_color": "rgba(0,0,0,0)",
-            "hide_on_preorder": false,
+            "hide_on_preorder": true,
             "padding_bottom": 0
           }
         },

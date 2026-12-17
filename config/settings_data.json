@@ -82,6 +82,7 @@
     "empty_cart_override_overlay_colors": false,
     "empty_cart_text_color": "",
     "empty_cart_buttons": "",
+    "enable_accept_terms": true,
     "upsells_height": 100,
     "upsells_image_width": 30,
     "upsells_button_color": "btn--secondary",

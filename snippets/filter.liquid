@@ -106,7 +106,10 @@
     assign has_show_more = true
   endif
 
-  assign filter_label = filter.label | escape_once
+  capture filter_label
+    render 'filter-label-meters', text: filter.label, part: 'title'
+  endcapture
+  assign filter_label = filter_label | strip | escape_once
   if label_text_caps
     assign filter_label = filter_label | replace: 'ß', '<span style="text-transform: lowercase;">ß</span>'
   endif
@@ -153,6 +156,20 @@
             assign filters_markup_first_part = ''
             assign filters_markup_the_rest = ''
             assign show_more_active_filters_counter = 0
+
+            # Availability → "Out of stock": Shopify counts a product there if ANY variant is
+            # sold out, so it overlaps "In stock" (65 + 8 for 67 products). Show the number of
+            # fully sold-out products instead (products shown − in stock), so the counts add up.
+            # Only while no availability option is ticked; otherwise products_count is already
+            # filtered by availability and Shopify's own count is used.
+            assign sold_out_count = -1
+            if filter.param_name == 'filter.v.availability' and filter.active_values.size == 0 and collection
+              for availability_value in filter.values
+                if availability_value.value == '1'
+                  assign sold_out_count = collection.products_count | minus: availability_value.count | at_least: 0
+                endif
+              endfor
+            endif
           -%}
 
           {%- for filter_value in filter.values -%}
@@ -167,8 +184,13 @@
               endcapture
             -%}
 
+            {%- capture value_label -%}
+              {%- render 'filter-label-meters', text: filter_value.label, filter_label: filter.label -%}
+            {%- endcapture -%}
+            {%- assign value_label = value_label | strip -%}
+
             {%- capture filter_text -%}
-              <span class="visually-hidden">{{ filter_value.label | escape_once }}</span>
+              <span class="visually-hidden">{{ value_label | escape_once }}</span>
               <span class="icon icon-check"></span>
             {%- endcapture -%}
 
@@ -234,8 +256,14 @@
                     </tooltip-component>
                   {%- else -%}
                     <label class="filter__button" for="filter-{{ filter.label | escape }}-{{ forloop.index }}">
-                      <span class="filter__button__text">{{ filter_value.label | escape_once }}</span>
-                      <span class="filter__button__count">{{ filter_value.count }}</span>
+                      <span class="filter__button__text">{{ value_label | escape_once }}</span>
+                      <span class="filter__button__count">
+                        {%- if sold_out_count >= 0 and filter_value.value == '0' -%}
+                          {{- sold_out_count -}}
+                        {%- else -%}
+                          {{- filter_value.count -}}
+                        {%- endif -%}
+                      </span>
                     </label>
                   {% endif %}
                 {%- if is_swatch -%}

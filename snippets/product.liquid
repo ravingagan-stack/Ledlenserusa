@@ -1147,6 +1147,14 @@
 
             {%- when 'icon' -%}
               {%- liquid
+                # Optionally hide on pre-order products (e.g. "In stock. Ships in 1–2 business days.")
+                if block.settings.hide_on_preorder
+                  assign pre_order_value = product.metafields.custom.pre_order.value | append: '' | strip | downcase
+                  if pre_order_value == 'yes' or pre_order_value == 'true' or product.tags contains '_preorder'
+                    continue
+                  endif
+                endif
+
                 assign icon_width = block.settings.icon_width
                 assign icon_image = block.settings.icon_image
                 assign icon_name = block.settings.icon_name

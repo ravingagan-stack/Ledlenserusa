@@ -1,0 +1,56 @@
+{%- comment -%}
+  Shows a filter label in meters when the filter data is in feet, so the filters
+  match the product cards (which always show beam distance in meters).
+  Display only: the filter's value/param_name are untouched, so filtering still works.
+
+  Accepts:
+  - text: {String} filter.label or filter_value.label (required)
+  - filter_label: {String} the parent filter.label (optional). When it mentions feet
+    ("Beam distance (ft)"), unit-less values like "500" are read as feet.
+  - part: {String} 'value' (default) or 'title' (converts the unit in the filter title)
+
+  Usage:
+  {%- render 'filter-label-meters', text: filter_value.label, filter_label: filter.label -%}
+  {%- render 'filter-label-meters', text: filter.label, part: 'title' -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign raw = text | strip
+  assign lower = raw | downcase
+  assign parent = filter_label | downcase
+
+  assign parent_is_feet = false
+  if parent contains 'feet' or parent contains '(ft' or parent contains ' ft' or parent contains 'ft)'
+    assign parent_is_feet = true
+  endif
+
+  if part == 'title'
+    if parent_is_feet == false
+      assign parent = lower
+      if parent contains 'feet' or parent contains '(ft' or parent contains ' ft' or parent contains 'ft)'
+        assign parent_is_feet = true
+      endif
+    endif
+
+    if parent_is_feet
+      echo raw | replace: '(feet)', '(m)' | replace: '(Feet)', '(m)' | replace: '(ft)', '(m)' | replace: '(FT)', '(m)' | replace: ' feet', ' meters' | replace: ' Feet', ' Meters'
+    else
+      echo raw
+    endif
+  else
+    assign value_is_feet = false
+    if lower contains 'feet' or lower contains 'ft'
+      assign value_is_feet = true
+    endif
+
+    if value_is_feet
+      render 'beam-distance', value: raw, format: 'm'
+    elsif parent_is_feet
+      # Unit-less value inside a feet filter, e.g. "500" or "500-1000"
+      assign with_unit = raw | append: ' ft'
+      render 'beam-distance', value: with_unit, format: 'm'
+    else
+      echo raw
+    endif
+  endif
+-%}

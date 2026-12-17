@@ -20,6 +20,25 @@
   if collection.handle == 'black-friday-sale' and collection.description != blank
     assign description = description | append: collection.description
   endif
+
+  comment
+    Countdown: only on the collections picked in "Show on collections", and only while the
+    end date is in the future. The end date is read in the store's timezone (Settings → General).
+  endcomment
+  assign show_countdown = false
+  assign countdown_end = 0
+  if section.settings.countdown_enable and section.settings.countdown_end != blank and collection
+    for countdown_collection in section.settings.countdown_collections
+      if countdown_collection.handle == collection.handle
+        assign countdown_end = section.settings.countdown_end | date: '%s' | plus: 0
+        assign now_seconds = 'now' | date: '%s' | plus: 0
+        if countdown_end > now_seconds
+          assign show_countdown = true
+        endif
+        break
+      endif
+    endfor
+  endif
 -%}
 
 <style>
@@ -166,6 +185,43 @@
     outline-offset: 2px;
   }
 
+  /* Countdown */
+  #chh .chh__countdown { margin-top: 24px; }
+  #chh .chh__countdown-label {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0.56px;
+    text-transform: uppercase;
+    color: var(--chh-icon);
+    margin: 0 0 10px;
+  }
+  #chh .chh__countdown-timer { display: flex; gap: 8px; }
+  #chh .chh__countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 68px;
+    padding: 10px 8px;
+    border: 1px solid var(--chh-border);
+  }
+  #chh .chh__countdown-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 36px;
+    color: var(--chh-white);
+    font-variant-numeric: tabular-nums;
+  }
+  #chh .chh__countdown-text {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    text-transform: uppercase;
+    color: var(--chh-muted);
+  }
+
   /* Responsive */
   @media (max-width: 989px) {
     #chh .chh__top { flex-direction: column; align-items: flex-start; gap: 24px; }
@@ -174,6 +230,8 @@
     #chh .chh__title { font-size: 48px; line-height: 48px; letter-spacing: 0.48px; }
     #chh .chh__desc,
     #chh .chh__desc p { font-size: 16px; line-height: 24px; }
+    #chh .chh__countdown-unit { min-width: 0; flex: 1 1 0; }
+    #chh .chh__countdown-num { font-size: 28px; line-height: 28px; }
     #chh .chh__pills {
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -203,6 +261,51 @@
 
         {%- if description != blank -%}
           <div class="chh__desc">{{ description }}</div>
+        {%- endif -%}
+
+        {%- if show_countdown -%}
+          <div class="chh__countdown" data-chh-countdown data-end="{{ countdown_end }}">
+            {%- if section.settings.countdown_heading != blank -%}
+              <p class="chh__countdown-label">{{ section.settings.countdown_heading }}</p>
+            {%- endif -%}
+            <div class="chh__countdown-timer" role="timer" aria-live="off">
+              <div class="chh__countdown-unit"><span class="chh__countdown-num" data-days>00</span><span class="chh__countdown-text">Days</span></div>
+              <div class="chh__countdown-unit"><span class="chh__countdown-num" data-hours>00</span><span class="chh__countdown-text">Hrs</span></div>
+              <div class="chh__countdown-unit"><span class="chh__countdown-num" data-minutes>00</span><span class="chh__countdown-text">Min</span></div>
+              <div class="chh__countdown-unit"><span class="chh__countdown-num" data-seconds>00</span><span class="chh__countdown-text">Sec</span></div>
+            </div>
+          </div>
+          <script>
+            (() => {
+              const el = document.currentScript.previousElementSibling;
+              if (!el || !el.matches('[data-chh-countdown]')) return;
+              const end = Number(el.dataset.end) * 1000;
+              const parts = {
+                days: el.querySelector('[data-days]'),
+                hours: el.querySelector('[data-hours]'),
+                minutes: el.querySelector('[data-minutes]'),
+                seconds: el.querySelector('[data-seconds]'),
+              };
+              const pad = (n) => String(n).padStart(2, '0');
+              let timer;
+              const tick = () => {
+                const left = end - Date.now();
+                if (left <= 0) {
+                  // Sale is over: remove the timer instead of showing 00:00:00:00
+                  clearInterval(timer);
+                  el.remove();
+                  return;
+                }
+                const s = Math.floor(left / 1000);
+                parts.days.textContent = pad(Math.floor(s / 86400));
+                parts.hours.textContent = pad(Math.floor((s % 86400) / 3600));
+                parts.minutes.textContent = pad(Math.floor((s % 3600) / 60));
+                parts.seconds.textContent = pad(s % 60);
+              };
+              tick();
+              timer = setInterval(tick, 1000);
+            })();
+          </script>
         {%- endif -%}
       </div>
 
@@ -426,6 +529,11 @@
     { "type": "range", "id": "max_width", "label": "Content max width", "min": 960, "max": 1600, "step": 8, "unit": "px", "default": 1096 },
     { "type": "checkbox", "id": "metafield_pills_only", "label": "Only use metafield filter buttons on collection pages", "info": "Uses the collection metafield custom.hero_pills (list of collections). When on, collections without it show no filter buttons instead of the buttons below.", "default": true },
     { "type": "range", "id": "pills_spacing", "label": "Space above filter buttons", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 76 },
+    { "type": "header", "content": "Countdown" },
+    { "type": "checkbox", "id": "countdown_enable", "label": "Show countdown", "default": false },
+    { "type": "collection_list", "id": "countdown_collections", "label": "Show on collections", "info": "The countdown only appears on these collection pages." },
+    { "type": "text", "id": "countdown_end", "label": "Ends at", "info": "Format: YYYY-MM-DD HH:MM in the store's timezone, e.g. 2026-12-31 23:59. The countdown hides itself once this time passes.", "placeholder": "2026-12-31 23:59" },
+    { "type": "text", "id": "countdown_heading", "label": "Countdown heading", "default": "Sale ends in" },
     { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
     { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
   ],

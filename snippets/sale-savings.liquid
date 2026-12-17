@@ -4,23 +4,46 @@
 
   Accepts:
   - product: {Object} Product (required)
+  - variant: {Object} Variant (optional). When given, the badge and compare-at
+             price describe this one variant only, so a card that shows and adds
+             this variant matches the product page exactly. Cards should pass
+             product.selected_or_first_available_variant (the variant the
+             product page opens on).
   - part: {String} 'badge' (default) or 'compare'
     - badge:   prints "Save 22%" / "Save up to 22%" (nothing when not on sale)
     - compare: prints the compare-at price that belongs to the price shown on
-               the card (product.price, i.e. the lowest price), formatted with money.
+               the card, formatted with money.
                Prints nothing when that price isn't marked down.
 
-  Percentages are floored, so a discount is never overstated.
+  Percentages are rounded up (38.4% -> 39%).
 
   Usage:
-  {%- capture save_text -%}{%- render 'sale-savings', product: product -%}{%- endcapture -%}
-  {%- render 'sale-savings', product: product, part: 'compare' -%}
+  {%- capture save_text -%}{%- render 'sale-savings', product: product, variant: variant -%}{%- endcapture -%}
+  {%- render 'sale-savings', product: product, variant: variant, part: 'compare' -%}
 {%- endcomment -%}
 
 {%- liquid
   assign part = part | default: 'badge'
 
-  if part == 'compare'
+  if variant
+    # Single variant: same numbers as the product page (price-and-badge)
+    if variant.compare_at_price > variant.price
+      if part == 'compare'
+        if settings.currency_code_enable
+          echo variant.compare_at_price | money_with_currency
+        else
+          echo variant.compare_at_price | money
+        endif
+      else
+        assign pct = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | ceil
+        if pct > 0
+          assign discount = pct | append: '%'
+          echo 'products.product.save_badge_html' | t: discount: discount
+        endif
+      endif
+    endif
+
+  elsif part == 'compare'
     assign compare_value = 0
     for v in product.variants
       if v.price == product.price and v.compare_at_price > v.price
@@ -51,7 +74,7 @@
 
     for v in check_variants
       if v.compare_at_price > v.price
-        assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | floor
+        assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | ceil
         if pct > 0
           assign sale_count = sale_count | plus: 1
           if pct > best_pct

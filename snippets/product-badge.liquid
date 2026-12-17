@@ -59,41 +59,63 @@
     assign on_sale = true
   endif
 
+  # Saving badge: same rules as snippets/sale-savings.liquid
+  # - picks the biggest saving by percentage (or by amount when the badge type is amount)
+  # - percentages are rounded up (38.4% -> 39%)
+  # - "Save up to" only when variants have different savings or some aren't on sale
   if settings.show_saving_badge
-    assign price = current_variant.price
-    assign price_compare = current_variant.compare_at_price
-    assign price_difference = price_compare | minus: price
-    assign test_variants = product.variants | where: 'compare_at_price' | where: 'available', true
-
-    if test_variants.size > 0
-      for variant in test_variants
-        assign variant_price_difference = variant.compare_at_price | minus: variant.price
-
-        if variant_price_difference > price_difference
-          assign price = variant.price
-          assign price_compare = variant.compare_at_price
-          assign price_difference = variant_price_difference
-        endif
-      endfor
-    endif
-
-    if settings.currency_code_enable
-      assign discount = price_difference | money_without_trailing_zeros | append: ' ' | append: cart.currency.iso_code
-    else
-      assign discount = price_difference | money_without_trailing_zeros
-    endif
-
+    assign use_percent = false
     if settings.saving_badge_type == 'percentage'
-      assign percent_off = price_difference | times: 1.00 | divided_by: price_compare | times: 100
-      assign discount = percent_off | floor | append: '%'
+      assign use_percent = true
     endif
 
-    if product.variants.size == 1 and price_difference > 0
-      assign saving_badge_text = 'products.product.save_badge_html' | t: discount: discount
+    # Prefer available variants; fall back to all variants when sold out
+    assign check_variants = product.variants | where: 'available', true
+    if check_variants.size == 0
+      assign check_variants = product.variants
     endif
 
-    if product.variants.size > 1 and price_difference > 0
-      assign saving_badge_text = 'products.product.save_badge_up_to_html' | t: discount: discount
+    assign best_value = 0
+    assign best_difference = 0
+    assign min_value = -1
+    assign sale_count = 0
+
+    for v in check_variants
+      if v.compare_at_price > v.price
+        assign v_difference = v.compare_at_price | minus: v.price
+        if use_percent
+          assign v_value = v_difference | times: 100.0 | divided_by: v.compare_at_price | ceil
+        else
+          assign v_value = v_difference
+        endif
+
+        if v_value > 0
+          assign sale_count = sale_count | plus: 1
+          if v_value > best_value
+            assign best_value = v_value
+            assign best_difference = v_difference
+          endif
+          if min_value == -1 or v_value < min_value
+            assign min_value = v_value
+          endif
+        endif
+      endif
+    endfor
+
+    if use_percent
+      assign discount = best_value | append: '%'
+    elsif settings.currency_code_enable
+      assign discount = best_difference | money_without_trailing_zeros | append: ' ' | append: cart.currency.iso_code
+    else
+      assign discount = best_difference | money_without_trailing_zeros
+    endif
+
+    if best_value > 0
+      if sale_count < check_variants.size or min_value != best_value
+        assign saving_badge_text = 'products.product.save_badge_up_to_html' | t: discount: discount
+      else
+        assign saving_badge_text = 'products.product.save_badge_html' | t: discount: discount
+      endif
     endif
 
     if saving_badge_text == blank

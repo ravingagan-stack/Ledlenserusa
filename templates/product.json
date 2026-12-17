@@ -314,6 +314,12 @@
             "bg_color": "",
             "padding_bottom": 20
           }
+        },
+        "complementary_products_4VdzXM": {
+          "type": "complementary-products",
+          "settings": {
+            "padding_bottom": 20
+          }
         }
       },
       "block_order": [
@@ -338,7 +344,8 @@
         "715a2d47-72f9-4058-ab53-ac703b859fb4",
         "upsell",
         "description",
-        "icon_43VYJk"
+        "icon_43VYJk",
+        "complementary_products_4VdzXM"
       ],
       "settings": {
         "product_sticky_enable": true,

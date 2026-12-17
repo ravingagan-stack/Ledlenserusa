@@ -417,20 +417,20 @@ a.contact-text span {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
-    font-size: 15px;
+    font-size: 14px;
     color: #D0D0D0;
   }
   .ll-proof-inner {
     font-family: Barlow, "Helvetica Neue", sans-serif;
     gap: 16px;
-    font-size: 15px;
+    font-size: 14px;
     color: #D0D0D0;
     line-height:18px;
   }
 
   .ll-proof-item {
     display: flex;
-    gap: 10px;
+    gap: 4px;
     align-items: center;
   }
 
@@ -1380,12 +1380,12 @@ shopify-payment-terms::part(installments-content) span{
 .product__form .product__submit__item .loader--line {
     margin: 0 !important;
 }
-.product__form .product__submit__holder--spb .product__submit__add {
+.product__form .product__submit__add {
     background-color: #E30613;
     border-radius: 0;
     min-height: 56px;
 }
-.product__form .product__submit__holder--spb .product__submit__add span {
+.product__form .product__submit__add span {
     font-family: Barlow Condensed;
     font-weight: 700;
     font-style: Bold;
@@ -1841,13 +1841,13 @@ text-decoration-skip-ink: auto;
     padding-top: 0 !important;
 }
 
-.product__form .product__submit__holder--spb .product__submit__add {
+.product__form .product__submit__add {
     min-height: 44px !important;
     height: 44px;
     padding: 0;
 }
 
-.product__form .product__submit__holder--spb .product__submit__add span {
+.product__form .product__submit__add span {
     font-size: 14px;
 }
 
@@ -1944,7 +1944,7 @@ html .breadcrumb.page-width {
     font-size: 40px;
     line-height: 45px;
 }
-.product__form .product__submit__holder--spb .product__submit__add span {
+.product__form .product__submit__add span {
     font-size: 14px;
 }
 
@@ -1964,7 +1964,7 @@ html .breadcrumb.page-width {
     width: calc(100% - 110px);
 }
 
-.product__form .product__submit__holder--spb .product__submit__add {
+.product__form .product__submit__add {
     padding: 0;
 }
 
@@ -2433,7 +2433,7 @@ span.product__price--regular {
 .fn__submit:hover {
     color: #000;
 }
-.product__form .product__submit__holder--spb .product__submit__add:hover s.product__price--compare {
+.product__form .product__submit__add:hover s.product__price--compare {
     color: #000;
 }
 
@@ -2557,7 +2557,7 @@ button.offer-option-btn {
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
-.product-single .product__form .product__submit__holder--spb .product__submit__add {
+.product-single .product__form .product__submit__add {
     box-sizing: border-box;
     height: var(--pdp-buy-h);
     min-height: var(--pdp-buy-h) !important;
@@ -3054,7 +3054,7 @@ button.needsclick.go1682335254.go4033861592.klaviyo-form-button.kl-private-reset
     width: calc(100% + 142px) !important;
 }
 
-.product__form .product__submit__holder--spb .product__submit__add span {
+.product__form .product__submit__add span {
     font-size: 16px;
 }
 
@@ -3079,4 +3079,42 @@ html .cart-bar__submit.product__submit__item .product__submit__add:hover span{
         justify-content: space-between;
         max-width: 50% !important;
     }
+}
+
+
+.custom-announcement-bar span.separator:nth-child(2) {
+    display: none;
+}
+.custom-announcement-bar span:nth-child(3) {
+    display: none;
+}
+.product__form .product__selectors {
+    margin-bottom: 20px;
+}
+.product__block.product__complementary {
+    margin-top: 20px;
+}
+.product__block.product__complementary .complementary-products__title {
+    margin-bottom:10px !important;
+    font-weight: 500;
+}
+
+@media only screen and (min-width: 1023px) {
+.ll-proof-item:nth-child(2) {
+    justify-content: right;
+}
+.ll-proof-item:nth-child(3) {
+    justify-content: right;
+}
+.ll-proof-item:nth-child(4) {
+    justify-content: right;
+}
+}
+
+
+.temppage-about-us .slide__text__container.text-container a.slide__btn.btn.btn--primary.btn--bottom:hover {
+    color: #000 !important;
+}
+.temppage-about-us a.btn.btn--solid.btn--large.btn--primary:hover {
+    color: #000 !important;
 }

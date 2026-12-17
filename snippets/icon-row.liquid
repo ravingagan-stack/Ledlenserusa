@@ -5,6 +5,8 @@
   - block_settings: {Object} Block settings object (required)
   - product: {Object} Product, used for the warranty override (optional)
 
+  Each icon can link somewhere: set icon_link_1 … icon_link_4 (type "url") in the block's schema.
+
   Usage:
   {% render 'icon-row' %}
 {%- endcomment -%}
@@ -50,6 +52,8 @@
   {%- assign icon_text = block_settings[icon_text] -%}
   {%- assign icon_richtext ='icon_richtext_' | append: forloop.index -%}
   {%- assign icon_richtext = block_settings[icon_richtext] -%}
+  {%- assign icon_link = 'icon_link_' | append: forloop.index -%}
+  {%- assign icon_link = block_settings[icon_link] -%}
   {%- if warranty_text != blank -%}
     {%- assign icon_text_lower = icon_text | downcase -%}
     {%- if icon_text_lower contains '7-year' -%}
@@ -80,7 +84,11 @@
   {%- endcapture -%}
 
   {%- unless icon_image == blank and icon_name == 'none' and icon_text == '' -%}
-    <div class="icons-row-block__item{% unless has_text %} icons-row-block__item--center{% endunless %}" style="{{ icon_style }}">
+    {%- if icon_link != blank -%}
+      <a href="{{ icon_link }}" class="icons-row-block__item icons-row-block__item--link{% unless has_text %} icons-row-block__item--center{% endunless %}" style="{{ icon_style }} color: inherit; text-decoration: none;">
+    {%- else -%}
+      <div class="icons-row-block__item{% unless has_text %} icons-row-block__item--center{% endunless %}" style="{{ icon_style }}">
+    {%- endif -%}
       {%- unless icon_image == blank and icon_name == 'none' -%}
         <div class="icons-row-block__icon icon-stroke">
           {%- if icon_image != blank -%}
@@ -105,6 +113,10 @@
           {{icon_richtext }}
         </div>
       {% endif %}
-    </div>
+    {%- if icon_link != blank -%}
+      </a>
+    {%- else -%}
+      </div>
+    {%- endif -%}
   {%- endunless -%}
 {%- endfor -%}

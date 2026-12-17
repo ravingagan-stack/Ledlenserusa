@@ -1,6 +1,6 @@
 {%- comment -%}
   Renders product form with buy buttons
- 
+
   Accepts:
   - animation_anchor: {String} Hook for the AOS animation (required)
   - current_variant_title: {String} title of the current variant for error messages (optional)
@@ -13,7 +13,7 @@
   - show_quantity: {Boolean} Show quantity selector (required)
   - sold_out: {Boolean} Whether the variant is sold out (required)
   - unique: {String} unique identifier (required)
- 
+
   Usage:
   {% render 'buy-buttons',
     product: product,
@@ -26,7 +26,7 @@
     error_message_position: error_message_position
   %}
 {%- endcomment -%}
- 
+
 {%- liquid
   assign animations_enabled = settings.animations_enabled
   if is_quick_view
@@ -40,9 +40,9 @@
   assign buynow_btn_color = settings.buynow_btn_color
   assign buynow_btn_style = settings.buynow_btn_style
   assign buynow_button_size = settings.buynow_button_size
- 
+
   assign sold_out_text = 'products.product.sold_out' | t
- 
+
   comment
     Only show newsletter text if show_newsletter is enabled AND not in quick view
   endcomment
@@ -50,52 +50,42 @@
     assign newsletter_text = 'general.newsletter_form.newsletter_product_availability' | t
     assign sold_out_text = sold_out_text | append: ' - ' | append: newsletter_text
   endif
- 
+
   comment
     Set defaults for optional parameters if not provided
   endcomment
   assign gift_card_recipient_feature_active = gift_card_recipient_feature_active | default: false
   assign max_inventory_reached = max_inventory_reached | default: false
   assign error_message_position = error_message_position | default: 'cart'
- 
+
   if show_payment_button == null
     assign show_payment_button = settings.show_payment_button
   endif
- 
+
   if settings.enable_accept_terms == true or gift_card_recipient_feature_active == true
     assign show_payment_button = false
   endif
- 
+
   assign product_tags = product.tags | join: ',' | append: ','
   assign is_preorder = false
- 
+
   assign is_preorder_tag = false
   if product_tags contains '_preorder'
     assign is_preorder_tag = true
   endif
- 
+
   assign is_preorder_metafield = false
   if current_variant.metafields.theme.preorder.type == 'boolean' and current_variant.metafields.theme.preorder.value == true
     assign is_preorder_metafield = true
   endif
- 
-  assign pre_order_value = product.metafields.custom.pre_order.value | append: '' | strip | downcase
-  if pre_order_value == 'yes' or pre_order_value == 'true'
-    assign is_preorder_metafield = true
-  endif
- 
+
   if current_variant.available
     if is_preorder_tag or is_preorder_metafield
       assign is_preorder = true
     endif
   endif
- 
-  # No "Buy with Shop Pay" on pre-order products
-  if is_preorder
-    assign show_payment_button = false
-  endif
 -%}
- 
+
 {%- form 'product',
   product,
   data-product-form: '',
@@ -107,18 +97,18 @@
 -%}
   {% comment %} The input with name="id" submits to cart {% endcomment %}
   <input type="hidden" name="id" value="{{ current_variant.id }}" data-product-select>
- 
+
   <div id="PreorderProperty-{{ unique }}">
     {%- liquid
       if is_preorder
         assign sale_type_label = 'products.product.sale_type' | t
         assign preorder_value = 'products.product.preorder' | t
- 
+
         echo '<input type="hidden" name="properties[' | append: sale_type_label | append: ']" value="' | append: preorder_value | append: '">'
       endif
     -%}
   </div>
- 
+
   {%- unless show_quantity -%}
     <input type="hidden" name="quantity" value="1">
   {%- endunless -%}
@@ -172,7 +162,7 @@
                 echo sold_out_text
               endif
             -%}
- 
+
             {%- if settings.atc_show_product_price and current_variant.available -%}
               <span data-product-price class="product__price--regular">
                 {%- liquid
@@ -185,7 +175,7 @@
                   endif
                 -%}
               </span>
- 
+
               {% comment %}Always render compare price element for subscription price updater{% endcomment %}
               <s
                 data-compare-price
@@ -209,11 +199,11 @@
               </s>
             {%- endif -%}
           </span>
- 
+
           <em class="loader loader--line"><em class="loader-indeterminate"></em></em>
         </button>
       </div>
- 
+
       {%- if show_payment_button -%}
         <div
           class="product__submit__item{% if sold_out %} hidden{% endif %} {{ buynow_btn_color }} {{ buynow_btn_style }} {{ buynow_button_size }} btn--advanced"
@@ -229,7 +219,7 @@
         </div>
       {%- endif -%}
     </div>
- 
+
     <div data-cart-errors-container role="alert" class="product__form__errors"></div>
   </div>
 {%- endform -%}

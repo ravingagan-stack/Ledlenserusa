@@ -1,0 +1,45 @@
+{%- comment -%}
+  Prints the reason when a product should be sold as a pre-order, otherwise nothing.
+  One rule for every product card.
+
+  A product is pre-order when the variant can be bought and either:
+  - the title contains "Pre-order" / "Preorder" / "Pre order" (any capitals), or
+  - the product metafield custom.pre_order ("Pre-Order", single line text) is
+    "Yes" or "true" (any capitals, spaces around it are ignored)
+  Tags and the theme's variant pre-order setting are ignored on purpose.
+
+  The reason (e.g. "metafield custom.pre_order: yes") is printed so callers can tell
+  why a product matched. The bs-card buttons also show the raw metafield in a
+  data-preorder-value attribute, for checking a product in the browser.
+
+  Accepts:
+  - product: {Object} Product (required)
+  - variant: {Object} Variant (optional, defaults to selected_or_first_available_variant)
+
+  Usage:
+  {%- capture preorder_reason -%}{%- render 'product-is-preorder', product: product, variant: variant -%}{%- endcapture -%}
+  {%- if preorder_reason != blank -%} ... {%- endif -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign variant = variant | default: product.selected_or_first_available_variant
+  assign reason = ''
+
+  if variant.available
+    # 1. Title, e.g. "PRE-ORDER | H19R Headlamp 2026 Edition"
+    assign title_check = product.title | downcase
+    if title_check contains 'pre-order' or title_check contains 'preorder' or title_check contains 'pre order'
+      assign reason = 'title'
+    endif
+
+    # 2. Pre-Order metafield set to Yes
+    if reason == blank
+      assign pre_order_value = product.metafields.custom.pre_order.value | append: '' | strip | downcase
+      if pre_order_value == 'yes' or pre_order_value == 'true'
+        assign reason = 'metafield custom.pre_order: ' | append: pre_order_value
+      endif
+    endif
+  endif
+
+  echo reason | escape
+-%}

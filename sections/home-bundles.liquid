@@ -762,7 +762,7 @@ span.ll-bundles__price-now {
 
                 <div class="ll-bundles__info">
                   {%- if product.compare_at_price > product.price -%}
-                    {%- assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                    {%- assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | ceil -%}
                     <span class="ll-bundles__badge">Save {{ pct }}%</span>
                   {%- elsif section.settings.default_badge != blank -%}
                     <span class="ll-bundles__badge">{{ section.settings.default_badge | escape }}</span>
@@ -857,7 +857,7 @@ span.ll-bundles__price-now {
 
                 <div class="ll-bundles__info">
                   {%- if product.compare_at_price > product.price -%}
-                    {%- assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                    {%- assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | ceil -%}
                     <span class="ll-bundles__badge">Save {{ pct }}%</span>
                   {%- elsif section.settings.default_badge != blank -%}
                     <span class="ll-bundles__badge">{{ section.settings.default_badge | escape }}</span>

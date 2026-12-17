@@ -41,11 +41,11 @@
 
   # Savings: "Save 22%" badge + struck-through compare-at price
   capture save_text
-    render 'sale-savings', product: p
+    render 'sale-savings', product: p, variant: variant
   endcapture
   assign save_text = save_text | strip
   capture compare_text
-    render 'sale-savings', product: p, part: 'compare'
+    render 'sale-savings', product: p, variant: variant, part: 'compare'
   endcapture
   assign compare_text = compare_text | strip
 
@@ -55,8 +55,26 @@
   if badge_text == blank
     assign badge_text = p.metafields.custom.badge | metafield_text | strip
   endif
-  if badge_text == blank and save_text == blank and p.compare_at_price > p.price
+  if badge_text == blank and save_text == blank and variant.compare_at_price > variant.price
     assign badge_text = 'Sale'
+  endif
+
+  # Sold out wins over every other badge: no "Save 28%" on something you can't buy
+  assign is_sold_out = false
+  unless p.available
+    assign is_sold_out = true
+    assign badge_text = 'products.product.sold_out' | t
+    assign save_text = ''
+  endunless
+
+  # Pre-order: shared rule for every product card (snippets/product-is-preorder.liquid)
+  capture preorder_check
+    render 'product-is-preorder', product: p, variant: variant
+  endcapture
+  assign is_preorder = false
+  assign preorder_check = preorder_check | strip
+  if preorder_check != blank
+    assign is_preorder = true
   endif
 
   # Chip
@@ -68,9 +86,9 @@
 
   # Price
   if settings.currency_code_enable
-    assign price_text = p.price | money_with_currency
+    assign price_text = variant.price | money_with_currency
   else
-    assign price_text = p.price | money
+    assign price_text = variant.price | money
   endif
 
   # Specs
@@ -95,12 +113,12 @@
 -%}
 
 <div class="bs-collection-item grid__item {{ size_desktop }} {{ size_mobile }}" data-product-block>
-  <article class="bs-card">
+  <article class="bs-card{% if is_sold_out %} bs-card--sold-out{% endif %}">
     <a href="{{ p.url }}" class="bs-card__link" tabindex="-1" aria-hidden="true"></a>
 
     <div class="bs-card__media">
       {%- if badge_text != blank -%}
-        <span class="bs-card__badge">{{ badge_text }}</span>
+        <span class="bs-card__badge{% if is_sold_out %} bs-card__badge--sold-out{% endif %}">{{ badge_text }}</span>
       {%- endif -%}
       {%- if save_text != blank -%}
         <span class="bs-card__badge bs-card__badge--save{% if badge_text != blank %} bs-card__badge--stacked{% endif %}">{{ save_text }}</span>
@@ -171,13 +189,19 @@
         {%- form 'product', p, id: card_form_id, class: 'bs-card__form', novalidate: 'novalidate' -%}
           <input type="hidden" name="id" value="{{ variant.id }}">
           <input type="hidden" name="quantity" value="1">
+          {%- if is_preorder -%}
+            <input type="hidden" name="properties[{{ 'products.product.sale_type' | t }}]" value="{{ 'products.product.preorder' | t }}">
+          {%- endif -%}
           <button
             type="submit"
             name="add"
             class="bs-card__btn"
+            data-preorder-value="{{ p.metafields.custom.pre_order.value | escape }}"
             {% unless variant.available %}disabled{% endunless %}
           >
-            {%- if variant.available -%}
+            {%- if is_preorder -%}
+              {{ 'products.product.preorder' | t }}
+            {%- elsif variant.available -%}
               Quick add
             {%- else -%}
               Sold out

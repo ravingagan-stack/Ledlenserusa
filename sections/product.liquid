@@ -47,7 +47,27 @@
 </section>
 
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {%- liquid
+    assign rating_obj = product.metafields.reviews.rating.value
+    assign review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+    assign product_data = product | structured_data | strip
+    if review_count > 0 and rating_obj != blank and product_data != blank
+      assign rating_value = rating_obj.rating | round: 1
+      assign product_data_length = product_data.size | minus: 1
+      echo product_data | slice: 0, product_data_length
+      echo ',"aggregateRating":{"@type":"AggregateRating","ratingValue":'
+      echo rating_value | json
+      echo ',"bestRating":'
+      echo rating_obj.scale_max | json
+      echo ',"worstRating":'
+      echo rating_obj.scale_min | json
+      echo ',"reviewCount":'
+      echo review_count | json
+      echo '}}'
+    else
+      echo product | structured_data
+    endif
+  -%}
 </script>
 
 {% schema %}
@@ -60,7 +80,7 @@
       "content": "Product description"
     },
     {
-      "type": "checkbox",
+       "type": "checkbox",
       "id": "product_sticky_enable",
       "label": "Enable sticky form",
       "default": true

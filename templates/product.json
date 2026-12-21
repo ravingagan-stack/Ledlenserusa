@@ -181,6 +181,26 @@
             "padding_bottom": 0
           }
         },
+        "stock_status_Cji3Kb": {
+          "type": "stock_status",
+          "disabled": true,
+          "settings": {
+            "show_icon": true,
+            "low_stock_threshold": 5,
+            "in_stock_text": "In stock.",
+            "in_stock_subtext": "Ships in 1–2 business days.",
+            "low_stock_text": "Only [qty] left.",
+            "color_low_stock": "",
+            "show_on_preorder": false,
+            "preorder_text": "Pre-order.",
+            "preorder_subtext": "Ships as soon as it’s back in stock.",
+            "backorder_text": "Backordered.",
+            "backorder_subtext": "Ships as soon as it’s back in stock.",
+            "out_of_stock_text": "Out of stock.",
+            "out_of_stock_subtext": "Use “Notify Me” to hear when it’s back.",
+            "color_out_of_stock": ""
+          }
+        },
         "icon_fTycQw": {
           "type": "icon",
           "disabled": true,
@@ -346,6 +366,7 @@
         "form",
         "fit_guide_kMrhyr",
         "icon_jjk8UW",
+        "stock_status_Cji3Kb",
         "icon_fTycQw",
         "icon_row_48TRyU",
         "bd7f4049-bdbb-4f44-8fe0-806fd3d5066d",

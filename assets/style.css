@@ -3145,3 +3145,6 @@ p.stock-status__text{
     align-items: center;
     gap: 4px;
 }
+.stock-status {
+    margin-top: 4px;
+}

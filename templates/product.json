@@ -183,7 +183,6 @@
         },
         "stock_status_Cji3Kb": {
           "type": "stock_status",
-          "disabled": true,
           "settings": {
             "show_icon": true,
             "low_stock_threshold": 5,

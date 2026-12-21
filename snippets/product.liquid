@@ -1285,6 +1285,23 @@
                 is_quick_view: is_quick_view
               %}
 
+            {% when 'stock_status' %}
+              {% capture animation_attributes %}
+                {% if animations_enabled %}
+                  data-aos="hero"
+                  data-aos-anchor="{{ animation_anchor }}"
+                  data-aos-order="{{ animation_order }}"
+                  {%- assign animation_order = animation_order | plus: 1 -%}
+                {% endif %}
+              {% endcapture %}
+
+              {% render 'product-stock-status',
+                product: product,
+                block: block,
+                animation_attributes: animation_attributes,
+                is_quick_view: is_quick_view
+              %}
+
             {%- when 'inventory_countdown' -%}
               <div
                 class="product__block"

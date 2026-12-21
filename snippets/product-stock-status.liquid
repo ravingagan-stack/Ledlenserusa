@@ -1,0 +1,195 @@
+{%- comment -%}
+  Dynamic stock status message - snippets/stock-status.liquid
+
+  Replaces the hardcoded "In stock. Ships in 1-2 business days." text.
+  The message is worked out from the selected variant's inventory and
+  updates live when the customer switches variants.
+
+  Usage (inside the product icon row, in place of the hardcoded <p>):
+    {% render 'stock-status', product: product %}
+
+  States:
+    In stock        quantity > low_stock_threshold, or inventory not tracked
+    Low stock       1..low_stock_threshold left
+    Pre-order       quantity <= 0, product tagged spo-enabled (Amai) -> hidden by default,
+                    so it never clashes with the Amai pre-order message
+    Backorder       quantity <= 0, "Continue selling when out of stock" on, no Amai pre-order
+    Out of stock    quantity <= 0, not purchasable
+{%- endcomment -%}
+
+{%- liquid
+  # ---- Settings: edit these ----
+  assign low_stock_threshold = 5
+  assign ship_text = 'Ships in 1–2 business days.'
+  assign msg_in_stock = 'In stock.'
+  assign msg_low_stock = 'Only [qty] left.'
+  assign msg_backorder = 'Backordered.'
+  assign msg_backorder_ship = 'Ships as soon as it’s back in stock.'
+  assign msg_out_of_stock = 'Out of stock.'
+  assign msg_out_of_stock_sub = 'Use “Notify Me” to hear when it’s back.'
+  assign show_on_preorder = false
+  # ------------------------------
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign is_amai_preorder = false
+  if product.tags contains 'spo-enabled'
+    assign is_amai_preorder = true
+  endif
+-%}
+
+<div
+  class="stock-status"
+  data-stock-status
+  data-product-id="{{ product.id }}"
+  data-threshold="{{ low_stock_threshold }}"
+  data-preorder="{{ is_amai_preorder }}"
+  data-show-on-preorder="{{ show_on_preorder }}"
+  aria-live="polite"
+>
+  {%- comment -%} Server-rendered first state, so the correct message shows before JS runs {%- endcomment -%}
+  {%- liquid
+    assign qty = current_variant.inventory_quantity
+    assign tracked = false
+    if current_variant.inventory_management == 'shopify'
+      assign tracked = true
+    endif
+
+    if tracked == false
+      assign state = 'in-stock'
+    elsif qty > low_stock_threshold
+      assign state = 'in-stock'
+    elsif qty > 0
+      assign state = 'low-stock'
+    elsif is_amai_preorder and current_variant.available
+      assign state = 'preorder'
+    elsif current_variant.available
+      assign state = 'backorder'
+    else
+      assign state = 'out-of-stock'
+    endif
+  -%}
+  <p class="stock-status__text stock-status--{{ state }}"
+     {% if state == 'preorder' and show_on_preorder == false %}hidden{% endif %}>
+    {%- case state -%}
+      {%- when 'in-stock' -%}
+        <strong>{{ msg_in_stock }} </strong>{{ ship_text }}
+      {%- when 'low-stock' -%}
+        <strong>{{ msg_low_stock | replace: '[qty]', qty }} </strong>{{ ship_text }}
+      {%- when 'preorder' -%}
+        <strong>Pre-order. </strong>{{ msg_backorder_ship }}
+      {%- when 'backorder' -%}
+        <strong>{{ msg_backorder }} </strong>{{ msg_backorder_ship }}
+      {%- else -%}
+        <strong>{{ msg_out_of_stock }} </strong>{{ msg_out_of_stock_sub }}
+    {%- endcase -%}
+  </p>
+
+  <script type="application/json" data-stock-variants>
+    {
+      {%- for v in product.variants -%}
+        "{{ v.id }}": {
+          "qty": {{ v.inventory_quantity | default: 0 }},
+          "tracked": {% if v.inventory_management == 'shopify' %}true{% else %}false{% endif %},
+          "available": {{ v.available }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+  <script type="application/json" data-stock-messages>
+    {
+      "ship": {{ ship_text | json }},
+      "inStock": {{ msg_in_stock | json }},
+      "lowStock": {{ msg_low_stock | json }},
+      "backorder": {{ msg_backorder | json }},
+      "backorderShip": {{ msg_backorder_ship | json }},
+      "outOfStock": {{ msg_out_of_stock | json }},
+      "outOfStockSub": {{ msg_out_of_stock_sub | json }}
+    }
+  </script>
+</div>
+
+<style>
+  .stock-status__text { margin: 0; }
+  .stock-status--low-stock strong { color: #b45309; }
+  .stock-status--out-of-stock strong { color: #b91c1c; }
+  .stock-status--backorder strong,
+  .stock-status--preorder strong { color: #1d4ed8; }
+</style>
+
+<script>
+  (function () {
+    var root = document.currentScript.closest('[data-stock-status]');
+    if (!root || root.dataset.stockInit) return;
+    root.dataset.stockInit = '1';
+
+    var variants = JSON.parse(root.querySelector('[data-stock-variants]').textContent);
+    var msg = JSON.parse(root.querySelector('[data-stock-messages]').textContent);
+    var threshold = parseInt(root.dataset.threshold, 10) || 0;
+    var isPreorder = root.dataset.preorder === 'true';
+    var showOnPreorder = root.dataset.showOnPreorder === 'true';
+    var textEl = root.querySelector('.stock-status__text');
+
+    // The product form this block belongs to (falls back to the first product form on the page).
+    var section = root.closest('[data-section-id], section, .shopify-section') || document;
+    var form = section.querySelector('form[action*="/cart/add"]') || document.querySelector('form[action*="/cart/add"]');
+    var idInput = form && form.querySelector('[name="id"]');
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+
+    function render(variantId) {
+      var v = variants[String(variantId)];
+      if (!v) return;
+      var state, html;
+
+      if (!v.tracked || v.qty > threshold) state = 'in-stock';
+      else if (v.qty > 0) state = 'low-stock';
+      else if (isPreorder && v.available) state = 'preorder';
+      else if (v.available) state = 'backorder';
+      else state = 'out-of-stock';
+
+      switch (state) {
+        case 'in-stock':
+          html = '<strong>' + esc(msg.inStock) + ' </strong>' + esc(msg.ship); break;
+        case 'low-stock':
+          html = '<strong>' + esc(msg.lowStock.replace('[qty]', v.qty)) + ' </strong>' + esc(msg.ship); break;
+        case 'preorder':
+          html = '<strong>Pre-order. </strong>' + esc(msg.backorderShip); break;
+        case 'backorder':
+          html = '<strong>' + esc(msg.backorder) + ' </strong>' + esc(msg.backorderShip); break;
+        default:
+          html = '<strong>' + esc(msg.outOfStock) + ' </strong>' + esc(msg.outOfStockSub);
+      }
+
+      textEl.className = 'stock-status__text stock-status--' + state;
+      textEl.innerHTML = html;
+      textEl.hidden = state === 'preorder' && !showOnPreorder;
+    }
+
+    var last = idInput ? idInput.value : null;
+    function sync() {
+      var id = idInput ? idInput.value : new URLSearchParams(location.search).get('variant');
+      if (id && id !== last) { last = id; render(id); }
+    }
+
+    // 1) Theme variant-change events (Palo Alto and most Shopify themes fire one of these)
+    ['theme:variant:change', 'variant:change', 'variant:changed'].forEach(function (evt) {
+      document.addEventListener(evt, function (e) {
+        var v = e.detail && (e.detail.variant || e.detail);
+        if (v && v.id) { last = String(v.id); render(v.id); } else { sync(); }
+      });
+    });
+    // 2) Option inputs / selects inside the form
+    if (form) form.addEventListener('change', function () { setTimeout(sync, 0); });
+    // 3) Hidden variant id input changed by script
+    if (idInput) {
+      new MutationObserver(sync).observe(idInput, { attributes: true, attributeFilter: ['value'] });
+      idInput.addEventListener('change', sync);
+    }
+    // 4) URL ?variant= updates (back/forward)
+    window.addEventListener('popstate', sync);
+  })();
+</script>

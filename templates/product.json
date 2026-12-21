@@ -166,6 +166,7 @@
         },
         "icon_jjk8UW": {
           "type": "icon",
+          "disabled": true,
           "settings": {
             "icon_name": "clock",
             "icon_color": "",

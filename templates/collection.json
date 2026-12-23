@@ -63,7 +63,7 @@
           "type": "trust",
           "settings": {
             "icon": "shield",
-            "text": "Up to 10-year warranty when registered"
+            "text": "Up to <strong>10-year warranty</strong> when registered"
           }
         },
         "trust_mtEctN": {

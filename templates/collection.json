@@ -63,7 +63,7 @@
           "type": "trust",
           "settings": {
             "icon": "shield",
-            "text": "<strong>10-year warranty,</strong> &nbsp;Against manufacturing defects.&nbsp;"
+            "text": "Up to 10-year warranty when registered"
           }
         },
         "trust_mtEctN": {
@@ -161,6 +161,10 @@
         "max_width": 1360,
         "metafield_pills_only": true,
         "pills_spacing": 68,
+        "countdown_enable": false,
+        "countdown_collections": [],
+        "countdown_end": "",
+        "countdown_heading": "Sale ends in",
         "padding_top": 40,
         "padding_bottom": 40
       }
